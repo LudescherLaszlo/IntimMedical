@@ -1,0 +1,45 @@
+# ========================
+# Node & Dependencies
+# ========================
+node_modules/
+package-lock.json      # (Optional: Only ignore if you are exclusively using yarn/pnpm. If using npm, keep package-lock.json in git)
+yarn-error.log
+npm-debug.log
+
+# ========================
+# Environment Variables
+# ========================
+# Keep environment variables out of version control! This protects your database URLs and JWT secrets.
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# ========================
+# Build Outputs
+# ========================
+# TypeScript outputs (Assuming you compile TS to JS into a 'dist' or 'build' folder)
+dist/
+build/
+
+# ========================
+# Prisma (ORM)
+# ========================
+# Custom generated prisma clients (as seen in your reference project)
+/src/generated/prisma
+# Ignore local SQLite databases if you ever use them for quick testing
+*.db
+*.db-journal
+
+# ========================
+# Testing & Coverage
+# ========================
+coverage/
+.nyc_output/
+
+# ========================
+# OS Generated Files
+# ========================
+.DS_Store
+Thumbs.db

@@ -1,0 +1,48 @@
+// Prisma schema for the Intim Medical Tréning backend
+// Run `npx prisma migrate dev --name init` after configuring DATABASE_URL
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Mirrors the "foglalt" (booked) / "szabad" (free / specially opened) status
+// used by the original front-end appointmentStore.ts
+enum AppointmentStatus {
+  foglalt
+  szabad
+}
+
+model Appointment {
+  id        String            @id @default(uuid())
+  date      String // "YYYY-MM-DD"
+  time      String // "HH:MM"
+  name      String            @default("")
+  phone     String            @default("")
+  email     String            @default("")
+  status    AppointmentStatus @default(szabad)
+  notes     String?
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+
+  // A single slot (date + time) can only have one record. This keeps the
+  // semantics identical to the original localStorage-based store, where a
+  // slot was either a booking ("foglalt") or an admin-opened extra slot
+  // ("szabad").
+  @@unique([date, time], name: "date_time")
+  @@index([date])
+  @@map("appointments")
+}
+
+model AdminUser {
+  id           String   @id @default(uuid())
+  username     String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+
+  @@map("admin_users")
+}
