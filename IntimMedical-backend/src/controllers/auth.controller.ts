@@ -38,7 +38,7 @@ export async function login(req: Request, res: Response, next: NextFunction) {
     }
 
     const token = jwt.sign({ sub: admin.id, username: admin.username }, env.jwtSecret, {
-      expiresIn: env.jwtExpiresIn,
+      expiresIn: '8h',
     });
 
     res.cookie(env.cookieName, token, {
